@@ -5,10 +5,14 @@ article{position:relative;text-align:center;background:radial-gradient(ellipse a
 h1{font-size:clamp(30px,4vw,48px);letter-spacing:.09em;margin:0}p{margin:6px 0;color:#d0e7de;font-size:18px}#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;margin:45px 0 38px}#cards b{background:repeating-linear-gradient(#fffdf4 0 31px,#e7ebe5 31px 32px);color:#183f37;min-height:clamp(135px,21vh,215px);border-radius:7px;position:relative;display:grid;place-items:center;font-size:clamp(23px,3vw,44px);padding:10px;overflow-wrap:anywhere;min-width:0;box-shadow:0 6px 9px #001b1938;transform:rotate(-1.6deg)}#cards b:nth-child(even){transform:rotate(1.7deg)}#cards b:before{content:"";position:absolute;top:-10px;width:42%;height:23px;background:#ffda87dc;transform:rotate(-5deg)}#cards b:nth-child(even):before{background:#a3decedc}#cards .empty{color:#a2b6ad;font-size:54px}
 #draw{background:#ffcc64;border:none;font-size:21px;padding:14px 44px;color:#263d2e;box-shadow:0 4px #cb9438}footer{margin-top:20px;justify-content:space-between}dialog{width:min(620px,96%);color:inherit;border:0;border-radius:18px;padding:24px}dialog::backdrop{background:#0b2726a8}h2{margin:0 auto 0 0}section{margin:16px 0}input:not([type=checkbox]),textarea{width:100%;margin:6px 0}textarea{height:110px}input[type=checkbox]{accent-color:#16644e;width:19px;height:19px;vertical-align:middle}#scope label{display:block;padding:10px}#pic{margin:24px auto;min-height:200px;display:grid;place-items:center}img{max-width:100%;max-height:50vh;border-radius:10px}small{font-size:14px;color:#537168}#list img{width:100px;height:72px;object-fit:cover}#list section{border-bottom:1px solid #ddd;padding-bottom:12px} [hidden]{display:none!important}
 @media(max-width:670px){header{padding:12px 3%;gap:6px}strong{font-size:17px}button{padding:8px}#cards{grid-template-columns:repeat(6,1fr);gap:25px 10px;margin:30px 0}#cards b{grid-column:span 2;min-height:105px}#cards b:nth-child(4){grid-column:2/span 2}article{padding-top:26px}p{font-size:16px}main{margin:18px auto}nav{margin-bottom:16px}}
-#pic img{max-height:74vh;width:100%;object-fit:contain;cursor:zoom-in}#zoom{background:#101716;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border-radius:0;cursor:zoom-out}#zoom img{width:100%;height:100%;max-height:none;object-fit:contain}#zoom button{position:absolute;right:8px;bottom:8px;color:#163e35}article:has(#pic img){padding:12px 1% 30px}article:has(#pic img) h1{display:none}#pic:has(img){margin:8px auto}article:has(#pic img) #draw{padding:7px 24px;font-size:17px}</style>
+#pic img{max-height:74vh;width:100%;object-fit:contain;cursor:zoom-in}#zoom{background:#101716;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border-radius:0;cursor:zoom-out}#zoom img{width:100%;height:100%;max-height:none;object-fit:contain}#zoom button{position:absolute;right:8px;bottom:8px;color:#163e35}article:has(#pic img){padding:12px 1% 30px}article:has(#pic img) h1{display:none}#pic:has(img){margin:8px auto}article:has(#pic img) #draw{padding:7px 24px;font-size:17px}
+.levels{display:flex;justify-content:center;gap:8px;margin-bottom:14px}.levels button{padding:6px 32px}.levels .on{background:#164b40}
+#talk .row{justify-content:center;margin:20px 0}#talk button{background:transparent;color:white;padding:6px 14px}#talk .chosen{color:#143e34;background:#fff7df}button:disabled{opacity:.45;cursor:default}
+#prompts{width:fit-content;max-width:100%;margin:24px auto;text-align:left;font-size:clamp(18px,2vw,28px);line-height:1.8;overflow-wrap:anywhere}#prompts li::marker{color:#ffda88;font-weight:bold}#prompts.solo{font-size:clamp(22px,3vw,38px);margin:44px auto}#cards b{word-break:break-all}#titleText{overflow-wrap:anywhere}main{margin-top:2vh}
+</style>
 <header><svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#196552"/><path d="M9 10q6-1 11 3 5-4 11-3v18q-6-1-11 3-5-4-11-3z" fill="#ffda83"/><path stroke="#196552" stroke-width="2" d="M20 13v18"/></svg><strong>听说课抽题台</strong><button onclick="manage()">题库管理</button><button onclick="full()">⛶ 全屏</button></header>
-<main><nav><button id="first" onclick="show(0)">第一题　生词造句</button><button id="second" onclick="show(1)">第二题　看图说话</button></nav>
-<article><h1 id="titleText"></h1><p id="hint"></p><div id="cards"></div><div id="pic"></div><button id="draw" onclick="pick()"></button></article>
+<main><div class="levels"><button id="g2" onclick="switchGrade(0)">高二</button><button id="g3" onclick="switchGrade(1)">高三</button></div><nav><button id="first" onclick="show(0)">第一题　生词造句</button><button id="second" onclick="show(1)">第二题　看图说话</button></nav>
+<article><h1 id="titleText"></h1><p id="hint"></p><div id="cards"></div><div id="pic"></div><div id="talk" hidden><div class="row"><button id="allQs" onclick="single=false;present()">全部显示</button><button id="oneQ" onclick="single=true;present()">逐题显示</button></div><ol id="prompts" aria-live="polite"></ol><div class="row" id="pager"><button id="prevQ" onclick="step--;present()">上一问</button><span id="counter"></span><button id="nextQ" onclick="step++;present()">下一问</button></div></div><button id="draw" onclick="pick()"></button></article>
 <footer><button id="rangeBtn" onclick="choose()"></button><span id="stats"></span><button onclick="resetRound()">下一位学生</button></footer></main>
 <dialog id="box"><div class="row"><h2 id="heading"></h2><button onclick="box.close()">关闭</button></div><section id="scope"></section><div id="editor"><div class="row"><button id="wordsTab" onclick="edit(0)">课文生词</button><button id="picsTab" onclick="edit(1)">图片库</button></div><section id="list"></section><button id="add" onclick="addLesson()">＋ 新增课文</button><label class="btn" id="upload">＋ 上传图片<input hidden type="file" multiple accept="image/*" onchange="filesIn(this)"></label><p><small>题库仅保存在当前设备的这个浏览器中。</small></p></div><button class="on" id="save">保存</button></dialog>
 <dialog id="zoom" onclick="zoom.close()" aria-label="放大查看"><img id="zoomImg" alt="看图说话"><button>关闭</button></dialog><script>
@@ -35,16 +39,68 @@ function withStories(bank){
 function sourceOf(photo){return embedded[photo]||photo}
 const embedded={}
 let db,data=withStories(textbook()),mode=0,result=[],photo='',draft,tab
+
+function seniorBank(){
+const lessons=[
+'出行与时间|电梯 要是……（就）…… 楼梯 怎么办 睡过头 司机 警察 大声 按时 刷牙 背 书包 打车 多……啊 不好意思',
+'电话与短信|短信 开机 挂 拼音 替 打电话 通 怎么回事儿 保存 男朋友 关机 开会 占线 不是……就是……',
+'日常生活|让 摔 批评 修理 洗衣机 叫 随时 倒霉 雨伞 淋湿 捡 电子词典 厕所 铃',
+'电脑与网络|奶奶 放学 打字 想起来 上网 网站 输入 密码 孙子 附件 记得 网址'
+].map(line=>{let [name,w]=line.split('|');return {name,words:w.split(' '),use:true}})
+const topics=[
+'一件倒霉的事|这件事是什么时候发生的？|这件事发生在哪里？|当时你和谁在一起？|发生了什么倒霉的事？|你是怎么解决这个问题的？|最后怎么样了？你有什么感受？',
+'买东西的经历|你是什么时候去买东西的？|你和谁一起去的？去哪里买的？|你买了什么东西？为什么想买？|这个东西多少钱？你觉得贵不贵？|买东西的时候发生了什么有意思的事？|你对这次购物满意吗？为什么？',
+'我学电脑的经历|你是什么时候开始学电脑的？|谁教你使用电脑？|你第一次学习用电脑做什么？|学电脑的时候，你遇到了什么困难？|你是怎么解决这些困难的？|现在你会用电脑做什么？',
+'我对中国的了解|你是怎么了解中国的？|你知道中国有哪些城市？|你知道哪些中国美食？|你知道中国有哪些传统节日？|你最喜欢中国的什么？为什么？|如果有机会去中国，你最想去哪里？为什么？',
+'我对AI的看法|你知道什么是AI（人工智能）吗？|你平时使用AI吗？用过哪些AI软件？|你一般用AI做什么？|AI对你的学习有什么帮助？|你觉得使用AI有什么不好的地方？|你觉得学生应该怎么使用AI？'
+].map(line=>{let [name,...questions]=line.split('|');return {name,questions}})
+return {lessons,topics,pics:[]}
+}
+let banks=[data,seniorBank()],grade=0,topic=null,step=0,single=false
+function switchGrade(g){
+ if(g===grade)return
+ grade=g;data=banks[g];resetRound()
+}
+function present(){
+ let qs=topic?.questions||[]
+ titleText.textContent=topic?.name||'话题表达'
+ hint.textContent=topic?'请参考下面的问题，用一段话表达你的想法。':'随机抽取一个话题，根据问题提示展开叙述。'
+ stats.textContent='共 '+data.topics.length+' 个话题'
+ draw.textContent=topic?'重新抽取话题':'随机抽取话题'
+ allQs.className=single?'':'chosen';oneQ.className=single?'chosen':''
+ prompts.replaceChildren()
+ prompts.className=single?'solo':''
+ qs.forEach((q,i)=>{
+ if(single&&i!==step)return
+ let li=document.createElement('li');li.value=i+1;li.textContent=q;prompts.append(li)
+ })
+ pager.hidden=!single||!topic;prevQ.disabled=step===0;nextQ.disabled=step>=qs.length-1
+ counter.textContent=(step+1)+' / '+qs.length
+}
+function topicEditor(){
+ upload.hidden=true;add.hidden=true
+ let tip=document.createElement('small');tip.textContent='每行输入一个引导问题。';list.append(tip)
+ draft.topics.forEach(t=>{
+ let block=document.createElement('section'),n=document.createElement('input'),q=document.createElement('textarea')
+ n.value=t.name;n.placeholder='话题名称';n.oninput=()=>t.name=n.value.trim()
+ q.value=t.questions.join('\n');q.style.height='185px';q.oninput=()=>t.questions=q.value.split('\n').map(x=>x.trim()).filter(Boolean)
+ block.append(n,q);list.append(block)
+ })
+}
 const req=indexedDB.open('oralExamV1',1)
 req.onupgradeneeded=()=>req.result.createObjectStore('bank')
-req.onsuccess=()=>{db=req.result;let q=db.transaction('bank').objectStore('bank').get(1);q.onsuccess=()=>{data=withStories(textbook(q.result));resetRound()}}
+req.onsuccess=()=>{db=req.result;let q=db.transaction('bank').objectStore('bank').get(1);let senior=db.transaction('bank').objectStore('bank').get(2);senior.onsuccess=()=>{if(senior.result){banks[1]=senior.result;if(grade){data=banks[1];resetRound()}}};q.onsuccess=()=>{banks[0]=withStories(textbook(q.result));if(!grade){data=banks[0];resetRound()}}}
 function pool(){return [...new Set(data.lessons.filter(l=>l.use).flatMap(l=>l.words))]}
-function resetRound(){result=[];photo='';show(0)}
+function resetRound(){topic=null;step=0;result=[];photo='';show(0)}
 function show(m){
+g2.className=grade?'':'on';g3.className=grade?'on':''
+second.textContent=grade?'第二题　话题表达':'第二题　看图说话'
+picsTab.textContent=grade?'话题库':'图片库'
+talk.hidden=!(m&&grade)
 mode=m;first.className=m?'':'on';second.className=m?'on':''
 titleText.textContent=m?'看图说话':'生词造句'
 hint.textContent=m?'请用一段话描述图片中的情景。':'请用下面的五个生词，每个词说一句话。'
-cards.hidden=!!m;pic.hidden=!m;rangeBtn.hidden=!!m
+cards.hidden=!!m;pic.hidden=!m||!!grade;rangeBtn.hidden=!!m;if(m&&grade){present();return}
 rangeBtn.textContent='抽题范围 · '+data.lessons.filter(l=>l.use).length+' 组 ⌄'
 stats.textContent=m?'图片库共 '+data.pics.length+' 张':'共 '+pool().length+' 个不同生词'
 cards.replaceChildren()
@@ -83,13 +139,13 @@ async function shuffleCards(next){
     draw.disabled=false
   }
 }
-function pick(){if(draw.disabled)return;if(mode){if(!data.pics.length)return manage();let a=data.pics.filter(x=>x!==photo);photo=a[Math.floor(Math.random()*a.length)]||photo}else{let a=pool();if(a.length<5)return alert('范围内不足五个不同生词，请多选几组或补充生词。');return shuffleCards(sample(a))}show(mode)}
+function pick(){if(draw.disabled)return;if(mode&&grade){let a=data.topics.filter(t=>t!==topic);topic=a[Math.floor(Math.random()*a.length)]||topic;step=0;present();return}if(mode){if(!data.pics.length)return manage();let a=data.pics.filter(x=>x!==photo);photo=a[Math.floor(Math.random()*a.length)]||photo}else{let a=pool();if(a.length<5)return alert('范围内不足五个不同生词，请多选几组或补充生词。');return shuffleCards(sample(a))}show(mode)}
 async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('请使用浏览器全屏功能。')}}
-function openBox(isEditor){draft=structuredClone(data);editor.hidden=!isEditor;scope.hidden=isEditor;heading.textContent=isEditor?'题库管理':'选择抽题范围';box.showModal()}
+function openBox(isEditor){draft=structuredClone(data);editor.hidden=!isEditor;scope.hidden=isEditor;heading.textContent=(grade?'高三 · ':'高二 · ')+(isEditor?'题库管理':'选择抽题范围');box.showModal()}
 function choose(){openBox(false);scope.replaceChildren();draft.lessons.forEach(l=>{let el=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=l.use;c.onchange=()=>l.use=c.checked;el.append(c,' '+l.name+'（'+l.words.length+' 词）');scope.append(el)})}
 function manage(){openBox(true);edit(mode)}
 function addLesson(){draft.lessons.push({name:'',words:[],use:true});edit(0);list.lastChild.querySelector('input').focus()}
-function edit(t){tab=t;wordsTab.className=t?'':'on';picsTab.className=t?'on':'';add.hidden=!!t;upload.hidden=!t;list.replaceChildren()
+function edit(t){tab=t;wordsTab.className=t?'':'on';picsTab.className=t?'on':'';add.hidden=!!t;upload.hidden=!t;list.replaceChildren();if(t&&grade)return topicEditor()
 if(!t)list.textContent='生词可用空格、逗号、顿号或换行分隔。'
 let arr=t?draft.pics:draft.lessons
 arr.forEach((l,i)=>{let s=document.createElement('section'),del=document.createElement('button');del.textContent='删除';del.onclick=()=>{arr.splice(i,1);edit(t)}
@@ -97,9 +153,9 @@ if(t){s.className='row';let img=new Image;img.src=sourceOf(l);s.append(img)}
 else{let n=document.createElement('input'),w=document.createElement('textarea');n.value=l.name;n.placeholder='课文名称';w.placeholder='粘贴本课生词';w.value=l.words.join('，');n.oninput=()=>l.name=n.value.trim();w.oninput=()=>l.words=[...new Set(w.value.split(/[\s,，、；;。]+/).filter(Boolean))];s.append(n,w)}
 s.append(del);list.append(s)})}
 async function filesIn(el){let d=draft;save.disabled=true;try{for(let file of el.files){let im=await createImageBitmap(file),c=document.createElement('canvas'),k=Math.min(1,1800/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();d.pics.push(c.toDataURL('image/jpeg',.88))}}catch{alert('图片读取失败，请使用 JPG 或 PNG。')}finally{el.value='';save.disabled=false;if(d===draft)edit(tab)}}
-save.onclick=()=>{if(draft.lessons.some(l=>!l.name||!l.words.length)||!draft.lessons.some(l=>l.use))return alert('请填写课文名称和生词，并至少选中一篇课文。')
+save.onclick=()=>{if(grade&&draft.topics.some(t=>!t.name||!t.questions.length))return alert("请填写话题和引导问题。");if(draft.lessons.some(l=>!l.name||!l.words.length)||!draft.lessons.some(l=>l.use))return alert('请填写课文名称和生词，并至少选中一篇课文。')
 if(!db)return alert('无法保存，请允许浏览器存储。')
-let tx=db.transaction('bank','readwrite');tx.objectStore('bank').put(draft,1);let saved=draft;tx.oncomplete=()=>{data=saved;box.close();result=[];photo='';show(mode)};tx.onabort=()=>alert('保存失败，请检查浏览器存储空间。')}
+let tx=db.transaction('bank','readwrite');tx.objectStore('bank').put(draft,grade+1);let saved=draft;tx.oncomplete=()=>{banks[grade]=data=saved;topic=null;step=0;box.close();result=[];photo='';show(mode)};tx.onabort=()=>alert('保存失败，请检查浏览器存储空间。')}
 show(0)
 </script></html>
 
