@@ -42,9 +42,9 @@ let db,data=withStories(textbook()),mode=0,result=[],photo='',draft,tab
 
 function seniorBank(){
 const lessons=[
-'出行与时间|电梯 要是……（就）…… 楼梯 怎么办 睡过头 司机 警察 大声 按时 刷牙 背 书包 打车 多……啊 不好意思',
-'电话与短信|短信 开机 挂 拼音 替 打电话 通 怎么回事儿 保存 男朋友 关机 开会 占线 不是……就是……',
-'日常生活|让 摔 批评 修理 洗衣机 叫 随时 倒霉 雨伞 淋湿 捡 电子词典 厕所 铃',
+'出行与时间|电梯 要是……（就）…… 楼梯 怎么办 睡过头 司机 警察 大声 按时 刷牙 书包 打车 多……啊 不好意思',
+'电话与短信|短信 开机 拼音 打电话 怎么回事儿 保存 男朋友 关机 开会 占线 不是……就是……',
+'日常生活|摔 批评 修理 洗衣机 随时 倒霉 雨伞 淋湿 捡 电子词典 厕所',
 '电脑与网络|奶奶 放学 打字 想起来 上网 网站 输入 密码 孙子 附件 记得 网址'
 ].map(line=>{let [name,w]=line.split('|');return {name,words:w.split(' '),use:true}})
 const topics=[
@@ -54,7 +54,19 @@ const topics=[
 '我对中国的了解|你是怎么了解中国的？|你知道中国有哪些城市？|你知道哪些中国美食？|你知道中国有哪些传统节日？|你最喜欢中国的什么？为什么？|如果有机会去中国，你最想去哪里？为什么？',
 '我对AI的看法|你知道什么是AI（人工智能）吗？|你平时使用AI吗？用过哪些AI软件？|你一般用AI做什么？|AI对你的学习有什么帮助？|你觉得使用AI有什么不好的地方？|你觉得学生应该怎么使用AI？'
 ].map(line=>{let [name,...questions]=line.split('|');return {name,questions}})
-return {lessons,topics,pics:[]}
+return {lessons,topics,pics:[],wordVersion:2}
+}
+function updateSenior(bank){
+ if(bank.wordVersion>=2)return bank
+ const excluded=new Set(['背','挂','替','通','让','叫','铃'])
+ const defaults=seniorBank().lessons.map(l=>l.name)
+ bank.lessons=bank.lessons.filter(l=>{
+  if(defaults.includes(l.name))l.words=l.words.filter(w=>!excluded.has(w))
+  return l.words.length>0
+ })
+ if(!bank.lessons.length)bank.lessons=seniorBank().lessons
+ bank.wordVersion=2
+ return bank
 }
 let banks=[data,seniorBank()],grade=0,topic=null,step=0,single=false
 function switchGrade(g){
@@ -89,7 +101,7 @@ function topicEditor(){
 }
 const req=indexedDB.open('oralExamV1',1)
 req.onupgradeneeded=()=>req.result.createObjectStore('bank')
-req.onsuccess=()=>{db=req.result;let q=db.transaction('bank').objectStore('bank').get(1);let senior=db.transaction('bank').objectStore('bank').get(2);senior.onsuccess=()=>{if(senior.result){banks[1]=senior.result;if(grade){data=banks[1];resetRound()}}};q.onsuccess=()=>{banks[0]=withStories(textbook(q.result));if(!grade){data=banks[0];resetRound()}}}
+req.onsuccess=()=>{db=req.result;let q=db.transaction('bank').objectStore('bank').get(1);let senior=db.transaction('bank').objectStore('bank').get(2);senior.onsuccess=()=>{if(senior.result){banks[1]=updateSenior(senior.result);if(grade){data=banks[1];resetRound()}}};q.onsuccess=()=>{banks[0]=withStories(textbook(q.result));if(!grade){data=banks[0];resetRound()}}}
 function pool(){return [...new Set(data.lessons.filter(l=>l.use).flatMap(l=>l.words))]}
 function resetRound(){topic=null;step=0;result=[];photo='';show(0)}
 function show(m){
